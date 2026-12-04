@@ -4,3 +4,7 @@ __pycache__/
 *.py[cod]
 data/raw/
 results/*.json
+
+# v0.2 study outputs are kept
+!results/v0.2/
+!results/v0.2/*.json

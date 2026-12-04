@@ -17,7 +17,7 @@ def load_csv(path: str | Path):
         if not text_col or not label_col: raise ValueError('CSV must contain text/comment/review and sentiment/label columns')
         for row in reader:
             text=(row.get(text_col) or '').strip(); label=(row.get(label_col) or '').strip().lower()
-            aliases={'pos':'positive','neg':'negative','neu':'neutral'}
+            aliases={'pos':'positive','neg':'negative','neu':'neutral','neative':'negative'}  # 'Neative' is a typo in the UCI file
             label=aliases.get(label,label)
             if text and label in LABELS: rows.append((text,label))
     if not rows: raise ValueError('No valid labelled rows found')
@@ -31,15 +31,16 @@ def char_features(text, n=3):
 
 class CharNgramNB:
     def __init__(self, n=3, alpha=0.5): self.n=n; self.alpha=alpha
+    def features(self, text): return char_features(text,self.n)
     def fit(self, rows):
         self.classes=sorted({y for _,y in rows}); self.prior=Counter(y for _,y in rows)
         self.vocab=set(); self.counts={y:Counter() for y in self.classes}; self.total=Counter()
         for x,y in rows:
-            feats=char_features(x,self.n); self.vocab.update(feats)
+            feats=self.features(x); self.vocab.update(feats)
             self.counts[y].update(feats); self.total[y]+=sum(feats.values())
         self.vocab_size=max(1,len(self.vocab)); self.nrows=len(rows); return self
     def predict_one(self, text):
-        feats=char_features(text,self.n); denom={c:self.total[c]+self.alpha*self.vocab_size for c in self.classes}
+        feats=self.features(text); denom={c:self.total[c]+self.alpha*self.vocab_size for c in self.classes}
         scores={}
         for c in self.classes:
             score=math.log(self.prior[c]/self.nrows)
