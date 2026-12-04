@@ -49,3 +49,26 @@ def test_study_runs_end_to_end(tmp_path):
     assert (tmp_path / "out" / "summary.csv").exists()
     clean = [s for s in res["summary"] if s["condition"] == "clean" and s["model"] == "word_nb" and not s["normalised"]][0]
     assert clean["macro_f1_mean"] > 0.9
+
+
+def test_llm_baseline_with_a_fake_model(tmp_path):
+    import importlib.util, sys
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("llm_baseline", Path(__file__).parents[1] / "scripts" / "llm_baseline.py")
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    assert mod.parse_label("Positive.") == "positive"
+    assert mod.parse_label("The sentiment is negative") == "negative"
+    assert mod.parse_label("it could be positive or negative") == "unparsed"
+    csv = tmp_path / "d.csv"
+    lines = ["comment,sentiment"]
+    for i in range(40):
+        lines += [f"bohat acha {i},Positive", f"bakwas {i},Negative", f"theek {i},Neutral"]
+    csv.write_text("\n".join(lines), encoding="utf-8")
+    fake = lambda model, prompt, host: "positive" if "ach" in prompt else ("negative" if "bakwas" in prompt or "bkws" in prompt else "neutral")
+    out = tmp_path / "o"
+    mod.main(["--data", str(csv), "--models", "fake", "--n", "30", "--out", str(out)], chat=fake)
+    rows = (out / "llm_runs.jsonl").read_text().splitlines()
+    assert len(rows) == 3 * len(mod.sample_test(str(csv), 30))
+    mod.main(["--data", str(csv), "--models", "fake", "--n", "30", "--out", str(out)], chat=fake)  # resume: nothing new
+    assert len((out / "llm_runs.jsonl").read_text().splitlines()) == len(rows)
+    assert (out / "llm_summary.csv").exists()
