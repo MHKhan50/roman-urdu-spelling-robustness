@@ -1,0 +1,14 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/458/roman+urdu+data+set.zip",
+  "doi": "10.24432/C58325",
+  "licence": "CC BY 4.0",
+  "archive_sha256": "78e7cd1d7b0dc8e960a52c9151fc3114c70a3809111d3421581bbad931a6f5a8",
+  "member": "Roman Urdu DataSet.csv",
+  "rows": 20116,
+  "raw_labels": {
+    "Positive": 6013,
+    "Neutral": 8816,
+    "Negative": 5286,
+    "Neative": 1
+  }
+}

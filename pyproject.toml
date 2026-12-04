@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "roman-robust"
-version = "0.2.0.dev0"
+version = "0.2.0"
 description = "Reproducible spelling robustness benchmark for Roman Urdu sentiment models"
 requires-python = ">=3.9"
 dependencies = []
