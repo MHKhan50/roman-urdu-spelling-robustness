@@ -1,0 +1,7 @@
+model,condition,n,accuracy,macro_f1,unparsed
+llama3.1:8b,clean,1000,0.594,0.5936,2
+llama3.1:8b,drop_vowels,1000,0.465,0.4352,0
+llama3.1:8b,variant_swap,1000,0.58,0.5778,2
+qwen2.5:7b,clean,1000,0.602,0.5889,0
+qwen2.5:7b,drop_vowels,1000,0.489,0.4329,0
+qwen2.5:7b,variant_swap,1000,0.591,0.5741,0

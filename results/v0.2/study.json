@@ -1,0 +1,466 @@
+{
+  "meta": {
+    "project": "ROMAN-ROBUST",
+    "version": "0.2.0",
+    "data_file": "roman_urdu.csv",
+    "data_sha256": "e030dec2bfd7b012de535512b6bb8c34bab917a62b64d46b3dd66f9386fdac7f",
+    "dedup": {
+      "rows_in": 20116,
+      "unique_texts": 19518,
+      "conflicting_label_texts_dropped": 28,
+      "rows_kept": 19490
+    },
+    "label_counts": {
+      "positive": 5810,
+      "neutral": 8446,
+      "negative": 5234
+    },
+    "variant_coverage_of_tokens": 0.1813,
+    "seeds": [
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "split": "stratified 75/25 per seed",
+    "bootstrap": {
+      "seed": 17,
+      "resamples": 500,
+      "unit": "test comment"
+    },
+    "models": [
+      "char3_nb",
+      "word_nb"
+    ],
+    "conditions": [
+      "clean",
+      "repeat",
+      "drop_vowels",
+      "spacing",
+      "case",
+      "swap_adjacent",
+      "variant_swap"
+    ]
+  },
+  "summary": [
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "clean",
+      "macro_f1_mean": 0.571,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "repeat",
+      "macro_f1_mean": 0.5715,
+      "macro_f1_sd": 0.0084,
+      "drop_mean": -0.0005
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "drop_vowels",
+      "macro_f1_mean": 0.43,
+      "macro_f1_sd": 0.0059,
+      "drop_mean": 0.141
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "spacing",
+      "macro_f1_mean": 0.571,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "case",
+      "macro_f1_mean": 0.571,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "swap_adjacent",
+      "macro_f1_mean": 0.5131,
+      "macro_f1_sd": 0.0061,
+      "drop_mean": 0.0578
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "variant_swap",
+      "macro_f1_mean": 0.5641,
+      "macro_f1_sd": 0.0099,
+      "drop_mean": 0.0068
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "clean",
+      "macro_f1_mean": 0.6202,
+      "macro_f1_sd": 0.0031,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "repeat",
+      "macro_f1_mean": 0.6196,
+      "macro_f1_sd": 0.0033,
+      "drop_mean": 0.0007
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "drop_vowels",
+      "macro_f1_mean": 0.4231,
+      "macro_f1_sd": 0.0055,
+      "drop_mean": 0.1971
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "spacing",
+      "macro_f1_mean": 0.6202,
+      "macro_f1_sd": 0.0031,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "case",
+      "macro_f1_mean": 0.6202,
+      "macro_f1_sd": 0.0031,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "swap_adjacent",
+      "macro_f1_mean": 0.5621,
+      "macro_f1_sd": 0.0034,
+      "drop_mean": 0.0581
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "variant_swap",
+      "macro_f1_mean": 0.6206,
+      "macro_f1_sd": 0.0036,
+      "drop_mean": -0.0004
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "clean",
+      "macro_f1_mean": 0.5745,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "repeat",
+      "macro_f1_mean": 0.5745,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "drop_vowels",
+      "macro_f1_mean": 0.4417,
+      "macro_f1_sd": 0.0053,
+      "drop_mean": 0.1328
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "spacing",
+      "macro_f1_mean": 0.5745,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "case",
+      "macro_f1_mean": 0.5745,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "swap_adjacent",
+      "macro_f1_mean": 0.5157,
+      "macro_f1_sd": 0.0057,
+      "drop_mean": 0.0587
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "variant_swap",
+      "macro_f1_mean": 0.5745,
+      "macro_f1_sd": 0.0085,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "clean",
+      "macro_f1_mean": 0.6267,
+      "macro_f1_sd": 0.0028,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "repeat",
+      "macro_f1_mean": 0.6267,
+      "macro_f1_sd": 0.0028,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "drop_vowels",
+      "macro_f1_mean": 0.432,
+      "macro_f1_sd": 0.0042,
+      "drop_mean": 0.1947
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "spacing",
+      "macro_f1_mean": 0.6267,
+      "macro_f1_sd": 0.0028,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "case",
+      "macro_f1_mean": 0.6267,
+      "macro_f1_sd": 0.0028,
+      "drop_mean": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "swap_adjacent",
+      "macro_f1_mean": 0.56,
+      "macro_f1_sd": 0.0033,
+      "drop_mean": 0.0667
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "variant_swap",
+      "macro_f1_mean": 0.6267,
+      "macro_f1_sd": 0.0028,
+      "drop_mean": 0.0
+    }
+  ],
+  "bootstrap": [
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "repeat",
+      "drop": -0.0004,
+      "ci_low": -0.0023,
+      "ci_high": 0.0014
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "drop_vowels",
+      "drop": 0.1452,
+      "ci_low": 0.1291,
+      "ci_high": 0.1605
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "spacing",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "case",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "swap_adjacent",
+      "drop": 0.0584,
+      "ci_low": 0.0451,
+      "ci_high": 0.07
+    },
+    {
+      "model": "char3_nb",
+      "normalised": false,
+      "condition": "variant_swap",
+      "drop": 0.0056,
+      "ci_low": -0.0021,
+      "ci_high": 0.0129
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "repeat",
+      "drop": 0.0004,
+      "ci_low": -0.0016,
+      "ci_high": 0.0024
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "drop_vowels",
+      "drop": 0.1889,
+      "ci_low": 0.1722,
+      "ci_high": 0.2063
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "spacing",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "case",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "swap_adjacent",
+      "drop": 0.0514,
+      "ci_low": 0.0393,
+      "ci_high": 0.0639
+    },
+    {
+      "model": "word_nb",
+      "normalised": false,
+      "condition": "variant_swap",
+      "drop": -0.0006,
+      "ci_low": -0.0085,
+      "ci_high": 0.0069
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "repeat",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "drop_vowels",
+      "drop": 0.1352,
+      "ci_low": 0.1185,
+      "ci_high": 0.151
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "spacing",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "case",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "swap_adjacent",
+      "drop": 0.0565,
+      "ci_low": 0.0443,
+      "ci_high": 0.069
+    },
+    {
+      "model": "char3_nb",
+      "normalised": true,
+      "condition": "variant_swap",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "repeat",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "drop_vowels",
+      "drop": 0.1904,
+      "ci_low": 0.1736,
+      "ci_high": 0.2068
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "spacing",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "case",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "swap_adjacent",
+      "drop": 0.0601,
+      "ci_low": 0.047,
+      "ci_high": 0.0738
+    },
+    {
+      "model": "word_nb",
+      "normalised": true,
+      "condition": "variant_swap",
+      "drop": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  ]
+}
