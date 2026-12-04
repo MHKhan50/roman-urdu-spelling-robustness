@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as software and cite the upstream UCI dataset separately."
+title: "ROMAN-ROBUST: Roman Urdu Sentiment Spelling-Robustness Benchmark"
+version: 0.1.0
+type: software
+authors:
+  - family-names: "Hussain"
+    given-names: "Muzammal"
+license: MIT
