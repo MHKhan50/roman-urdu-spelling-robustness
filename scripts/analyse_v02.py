@@ -53,6 +53,8 @@ def main(argv=None):
     ap.add_argument("--runs", default="results/v0.2/llm_runs.jsonl")
     ap.add_argument("--out", default="results/v0.2")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--extra", nargs="*", default=[], help="prediction CSVs from train_transformer.py (one model per seed)")
+    ap.add_argument("--name", default="paired_1000", help="output file stem")
     a = ap.parse_args(argv)
 
     items = sample_test(a.data, 1000)               # (test_index, text, label), the LLM sample
@@ -78,6 +80,17 @@ def main(argv=None):
                 raise SystemExit(f"{model} {c}: test sample or labels differ from this data file")
         preds[model] = {c: [conds[c][i][1] for i in ids] for c in conds}
 
+    for path in a.extra:
+        tag = Path(path).name.replace("_preds.csv", "")
+        by = {}
+        with open(path, newline="") as fh:
+            for r in csv.DictReader(fh):
+                by.setdefault(f"{tag}-seed{r['seed']}", {}).setdefault(r["condition"], {})[int(r["test_index"])] = (r["label"], r["pred"])
+        for model, conds in by.items():
+            if [conds["clean"][i][0] for i in ids] != y:
+                raise SystemExit(f"{model}: labels differ from this data file")
+            preds[model] = {c: [conds[c][i][1] for i in ids] for c in ("clean",) + CONDS}
+
     rng = random.Random(17)
     sets = [[rng.randrange(len(y)) for _ in y] for _ in range(a.boot)]
     out = []
@@ -96,7 +109,7 @@ def main(argv=None):
 
     Path(a.out).mkdir(parents=True, exist_ok=True)
     keys = list(dict.fromkeys(k for r in out for k in r))
-    with open(Path(a.out) / "paired_1000.csv", "w", newline="") as f:
+    with open(Path(a.out) / f"{a.name}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         w.writerows(out)
@@ -107,9 +120,9 @@ def main(argv=None):
         md.append(f"| {r['model']} | {r['clean_macro_f1']:.3f} | {r['variant_swap_drop']:+.3f} {r['variant_swap_ci']} "
                   f"| {100 * r['variant_swap_flips']:.1f}% | {r['drop_vowels_drop']:+.3f} {r['drop_vowels_ci']} "
                   f"| {100 * r['drop_vowels_flips']:.1f}% |")
-    md += ["", "LLM minus word Naive Bayes, clean text (same comments):", ""]
+    md += ["", "Minus word Naive Bayes, clean text (same comments):", ""]
     md += [f"- {r['model']}: {r['minus_word_nb_clean']:+.3f} {r['minus_word_nb_ci']}" for r in out if "minus_word_nb_clean" in r]
-    (Path(a.out) / "paired_1000.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (Path(a.out) / f"{a.name}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
 
