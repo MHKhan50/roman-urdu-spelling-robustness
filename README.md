@@ -31,6 +31,8 @@ Macro-F1, mean ± SD over five stratified 75/25 splits (seeds 17–21); drop fro
 | Word Naive Bayes | 0.620 ± 0.003 | 0.621 (−0.000) | 0.562 (0.058) | 0.423 (0.197) |
 | Word Naive Bayes, normalised text | 0.627 ± 0.003 | 0.627 (0.000)* | 0.560 (0.067) | 0.432 (0.195) |
 
+![Accuracy under spelling noise](figures/accuracy_under_noise.png)
+
 \* Zero by construction: the normaliser maps every spelling in a group to the same form, so it undoes `variant_swap`
 exactly. Upper-casing and extra spaces also change nothing (drop 0.000), because both models lower-case and split on
 whitespace; these conditions test the pre-processing, not the model.
