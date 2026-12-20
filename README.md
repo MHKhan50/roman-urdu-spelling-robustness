@@ -136,3 +136,9 @@ The upstream corpus originates from user-generated review/comment text. Follow U
 
 ## Reproducibility
 Python >=3.9, standard-library runtime, fixed default seed 17. Save the exact source CSV snapshot and its SHA-256 alongside results before reporting experiments. Do not claim external validation from random splits of one corpus.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
