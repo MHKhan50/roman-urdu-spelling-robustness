@@ -1,5 +1,7 @@
 # ROMAN-ROBUST: Roman Urdu Spelling Robustness
 
+[![tests](https://github.com/MHKhan50/roman-urdu-spelling-robustness/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/roman-urdu-spelling-robustness/actions/workflows/tests.yml)
+
 Version `0.2.0`
 
 **A reproducible benchmark for spelling robustness in Roman Urdu sentiment classification.**
